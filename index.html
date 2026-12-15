@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b18">
+    <title>OPA SECRET SANTA 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <main class="app-container">
+
+        <header class="header">
+            <div class="brand">OPA <span>SECRET SANTA</span></div>
+            <div class="year">CHRISTMAS 2026</div>
+        </header>
+
+        <section class="hero">
+            <div class="snowflake">❄</div>
+        </section>
+
+        <!-- LOGIN -->
+        <section class="login-card" id="loginSection">
+            <div class="card-icon">🎁</div>
+            <h2>Καλώς ήρθες!</h2>
+            <p class="card-description">
+                Συμπλήρωσε τα στοιχεία σου για να αποκαλύψεις την κλήρωσή σου.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="groupCode">Κωδικός ομάδας</label>
+                <input type="text" id="groupCode" value="SANTA2026" required>
+
+                <label for="participantName">Το όνομά σου</label>
+                <select id="participantName" required>
+                    <option value="">Επίλεξε το όνομά σου</option>
+                    <option value="Ζορμπά">Ζορμπά</option>
+                    <option value="Κάσκας">Κάσκας</option>
+                    <option value="Λεντι">Λεντι</option>
+                    <option value="Μαρας">Μαρας</option>
+                    <option value="Πανουργίας">Πανουργίας</option>
+                    <option value="Βαρθο">Βαρθο</option>
+                </select>
+
+                <label for="pin">Προσωπικό PIN</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="pin"
+                        placeholder="Πληκτρολόγησε το PIN σου"
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="button" class="toggle-password" data-target="pin">👁</button>
+                </div>
+
+                <button type="submit" id="loginButton">
+                    ΑΠΟΚΑΛΥΨΕ ΤΗΝ ΚΛΗΡΩΣΗ
+                </button>
+
+                <p id="errorMessage" class="error-message"></p>
+
+            </form>
+        </section>
+
+        <!-- RESULT -->
+        <section class="result-card hidden" id="resultSection">
+            <p class="eyebrow">Ο ΩΠΑ SECRET SANTA ΣΟΥ</p>
+            <h2>Είναι...</h2>
+            <div class="gift-icon">🎅</div>
+            <div id="receiverName" class="receiver-name"></div>
+
+            <p class="secret-message">
+                Κράτησέ το μυστικό! Μην γίνεις ρουφιάνος σαν κάποιους κάποιους.
+            </p>
+
+            <button type="button" id="logoutButton">
+                ΕΞΟΔΟΣ
+            </button>
+        </section>
+
+        <!-- ADMIN PANEL -->
+        <section class="admin-section">
+
+            <button type="button" id="adminToggle">
+                ⚙️ ΔΙΑΧΕΙΡΙΣΗ
+            </button>
+
+            <div id="adminPanel" class="login-card hidden">
+
+                <div class="card-icon">🔐</div>
+                <h2>Διαχειριστής</h2>
+
+                <p class="card-description">
+                    Εισήγαγε το προσωπικό σου PIN για να ξεκινήσεις νέα κλήρωση.
+                </p>
+
+                <form id="adminForm">
+
+                    <label for="adminPin">Admin PIN</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="adminPin"
+                            placeholder="Πληκτρολόγησε το Admin PIN"
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="button" class="toggle-password" data-target="adminPin">👁</button>
+                    </div>
+
+                    <button type="submit" id="adminButton">
+                        🎁 ΞΕΚΙΝΑ ΝΕΑ ΚΛΗΡΩΣΗ
+                    </button>
+
+                    <p id="adminMessage" class="error-message"></p>
+
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <p>OPA SECRET SANTA © 2026</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

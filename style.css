@@ -1,0 +1,374 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #101b18;
+    --green: #18352b;
+    --green-light: #244b3b;
+    --gold: #d7b56d;
+    --gold-light: #f0d99c;
+    --white: #f8f6ef;
+    --muted: #a9b5ac;
+    --red: #bd554d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #294b3b 0%, transparent 55%),
+        var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "✦       ❄       ✧          ❄       ✦";
+    position: fixed;
+    top: 8%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: rgba(240, 217, 156, 0.13);
+    font-size: 25px;
+    letter-spacing: 30px;
+    pointer-events: none;
+}
+
+.app-container {
+    width: min(100% - 32px, 650px);
+    margin: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    padding: 30px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.year {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 10px 35px;
+}
+
+.snowflake {
+    color: var(--gold);
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 9vw, 65px);
+    line-height: 1.12;
+    margin: 20px 0;
+    font-weight: 500;
+}
+
+.hero h1 span {
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.subtitle {
+    max-width: 390px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.login-card,
+.result-card {
+    width: 100%;
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(215,181,109,0.24);
+    border-radius: 22px;
+    padding: 35px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.25);
+    animation: appear 0.7s ease;
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.login-card h2,
+.result-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.card-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    color: var(--gold-light);
+    font-size: 12px;
+    margin: 17px 0 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    background: #182923;
+    color: var(--white);
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(215,181,109,0.1);
+}
+
+button {
+    margin-top: 28px;
+    padding: 17px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: #17231d;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(215,181,109,0.2);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.error-message {
+    color: #ffaaa3;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.result-card {
+    text-align: center;
+    padding: 45px 30px;
+}
+
+.result-card h2 {
+    margin-top: 20px;
+}
+
+.gift-icon {
+    font-size: 65px;
+    margin: 25px 0;
+}
+
+.receiver-name {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: clamp(32px, 8vw, 48px);
+    margin: 15px 0;
+}
+
+.secret-message {
+    max-width: 330px;
+    margin: 15px auto;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    margin-top: auto;
+    padding: 35px 0 25px;
+    text-align: center;
+    color: #718078;
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding-top: 45px;
+    }
+
+    .login-card,
+    .result-card {
+        padding: 25px 20px;
+    }
+
+    .header {
+        padding: 22px 0;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+}
+
+/* =========================
+   ADMIN PANEL
+========================= */
+
+.admin-section {
+    width: 100%;
+    margin-top: 25px;
+    text-align: center;
+}
+
+#adminToggle {
+    background: transparent;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: #d4af37;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#adminToggle:hover {
+    background: rgba(212, 175, 55, 0.12);
+    border-color: #d4af37;
+}
+
+#adminPanel {
+    margin: 20px auto 0;
+    max-width: 420px;
+    text-align: left;
+    animation: adminAppear 0.35s ease;
+}
+
+#adminPanel h2 {
+    color: #d4af37;
+}
+
+#adminPanel input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#adminPanel button[type="submit"] {
+    width: 100%;
+    margin-top: 15px;
+}
+
+#adminMessage {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.success-message {
+    color: #70d69b !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes adminAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 50px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+}
